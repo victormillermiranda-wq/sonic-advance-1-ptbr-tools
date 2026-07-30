@@ -1,0 +1,62 @@
+name: Validar controlador
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Validar JSON
+        shell: pwsh
+        run: |
+          Get-Content manifest.json -Raw | ConvertFrom-Json | Out-Null
+          Get-Content config/project.json -Raw | ConvertFrom-Json | Out-Null
+          Get-Content config/strategies.json -Raw | ConvertFrom-Json | Out-Null
+          Get-Content config/known-hashes.json -Raw | ConvertFrom-Json | Out-Null
+
+      - name: Validar sintaxe PowerShell
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem engine,modules,tests,tools -Recurse -File -Filter *.ps1
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [void][Management.Automation.Language.Parser]::ParseFile(
+              $file.FullName, [ref]$tokens, [ref]$errors
+            )
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Host $_.Message }
+              throw "Falha de sintaxe: $($file.FullName)"
+            }
+          }
+
+      - name: Bloquear arquivos de jogo
+        shell: pwsh
+        run: |
+          $forbidden = Get-ChildItem -Recurse -File |
+            Where-Object {
+              $_.Extension.ToLowerInvariant() -in @(
+                '.gba','.nds','.iso','.rvz','.wbfs','.gdi','.cdi','.chd'
+              )
+            }
+          if ($forbidden) {
+            $forbidden.FullName | ForEach-Object { Write-Host $_ }
+            throw 'Arquivo de jogo proibido no repositório.'
+          }
+
+      - name: Conferir pacote e SHA-256
+        shell: pwsh
+        run: |
+          $manifest = Get-Content manifest.json -Raw | ConvertFrom-Json
+          $zip = 'dist/sonic-advance-1-engine.zip'
+          if (-not (Test-Path $zip)) { throw 'Pacote do motor ausente.' }
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $manifest.sha256.ToLowerInvariant()) {
+            throw "SHA-256 divergente: $actual"
+          }

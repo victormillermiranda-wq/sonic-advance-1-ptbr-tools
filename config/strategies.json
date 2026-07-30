@@ -1,0 +1,15 @@
+{
+  "build": [
+    "make -jN rom GAME_NAME=sa1 COMPARE=0",
+    "make -jN sa1",
+    "make -jN GAME_NAME=sa1 COMPARE=0"
+  ],
+  "agbcc": [
+    "tools/agbcc already installed",
+    "$HOME/.cache/planeta-sonic-tools/agbcc",
+    "$HOME/.cache/planeta_sonic_sat_r_agbcc",
+    "/root/.cache/planeta_sonic_sat_r_agbcc",
+    "clone and build SAT-R/agbcc"
+  ],
+  "workspace": "$HOME/.local/share/planeta-sonic-tools/sonic-advance-1/workspaces"
+}

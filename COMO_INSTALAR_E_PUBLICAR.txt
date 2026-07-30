@@ -1,0 +1,48 @@
+SONIC ADVANCE 1 PT-BR — COMO COLOCAR NO GITHUB
+================================================
+
+REPOSITÓRIO:
+https://github.com/victormillermiranda-wq/sonic-advance-1-ptbr-tools
+
+1. Abra esta pasta no ZIP:
+   sonic-advance-1-ptbr-tools
+
+2. Copie TODO o conteúdo dela para a pasta local do repositório:
+   C:\Users\Gamer\Documents\GitHub\sonic-advance-1-ptbr-tools
+
+3. Quando o Windows perguntar sobre .gitattributes, escolha substituir.
+
+4. Abra o GitHub Desktop.
+
+5. Confira a lista de arquivos. Não pode existir nenhuma ROM .gba.
+
+6. Em Summary, escreva:
+   Estrutura inicial do controlador permanente SA1
+
+7. Clique:
+   Commit to main
+
+8. Clique:
+   Push origin
+
+9. Depois copie somente:
+   bootstrap\SONIC_ADVANCE_1_CONTROLADOR.bat
+
+10. Cole esse BAT na raiz da decompilação, ao lado de:
+    Makefile
+    config.mk
+    graphics.mk
+
+11. Dê duplo clique no BAT.
+
+BATS ANTIGOS
+------------
+Não copie os BATs V1, V2, V3, V4, V4.1 ou V4.2 para o GitHub.
+Mantenha-os apenas no arquivo histórico local.
+
+PRIMEIRA EXECUÇÃO
+-----------------
+Como manifest.json e dist\sonic-advance-1-engine.zip estarão na branch main,
+o BAT poderá baixar o motor diretamente do repositório mesmo antes da primeira Release.
+
+Depois que a compilação-base funcionar, será criada a Release v1.0.0.

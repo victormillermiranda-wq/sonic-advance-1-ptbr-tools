@@ -1,0 +1,51 @@
+# ROMs, discos e arquivos comerciais
+*.gba
+*.nds
+*.iso
+*.rvz
+*.wbfs
+*.gcm
+*.bin
+*.cue
+*.gdi
+*.cdi
+*.chd
+
+# Saves e estados
+*.sav
+*.srm
+*.state
+*.dsv
+
+# Compactados locais, exceto o motor distribuível
+*.zip
+!dist/sonic-advance-1-engine.zip
+*.7z
+*.rar
+
+# Trabalho, resultados, caches e backups
+TRABALHO/
+RESULTADOS/
+BACKUPS/
+TEMP/
+CACHE/
+build/
+out/
+.local/
+project.local.json
+
+# Logs e relatórios locais
+*.log
+ULTIMO_FEEDBACK*.txt
+ULTIMA_SAIDA*.txt
+
+# Segredos
+.env
+*.key
+*.token
+secrets.json
+
+# Sistema
+Thumbs.db
+Desktop.ini
+.DS_Store

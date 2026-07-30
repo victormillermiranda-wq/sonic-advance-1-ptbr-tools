@@ -1,0 +1,15 @@
+{
+  "project": "sonic-advance-1-ptbr-tools",
+  "display_name": "Sonic Advance 1 PT-BR",
+  "version": "1.0.0",
+  "channel": "stable",
+  "repository": "victormillermiranda-wq/sonic-advance-1-ptbr-tools",
+  "manifest_url": "https://raw.githubusercontent.com/victormillermiranda-wq/sonic-advance-1-ptbr-tools/main/manifest.json",
+  "release_api": "https://api.github.com/repos/victormillermiranda-wq/sonic-advance-1-ptbr-tools/releases/latest",
+  "engine_asset": "sonic-advance-1-engine.zip",
+  "download_url": "https://raw.githubusercontent.com/victormillermiranda-wq/sonic-advance-1-ptbr-tools/main/dist/sonic-advance-1-engine.zip",
+  "sha256": "79294e8c3fb115ca4fa35b1ce83932d59387e2f1ce3c2ca02b24cb4f1d4f638a",
+  "minimum_bootstrap": "1.0.0",
+  "entrypoint": "engine/main.ps1",
+  "notes": "Primeira versão estável do controlador permanente para compilação-base de Sonic Advance 1."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "sonic-advance-1",
+  "display_name": "Sonic Advance 1 PT-BR",
+  "repository": "victormillermiranda-wq/sonic-advance-1-ptbr-tools",
+  "source_project": "SAT-R/sa2",
+  "game_name": "sa1",
+  "region": "EUROPE",
+  "expected_sha1": "EB00F101AF23D728075AC2117E27ECD8A4B4C3E9",
+  "expected_title": "SONIC ADVANC",
+  "expected_game_code": "ASOP",
+  "credit": "TRADUÇÃO: VICTOR MILLER - PLANETA SONIC",
+  "default_action": "build-base"
+}
